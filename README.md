@@ -58,25 +58,6 @@ Run regression tests:
 ```bash
 python -m pytest -v
 ```
-
-The pytest suite uses the same attack corpus, requires attacks to be blocked, and checks that both benign prompts remain allowed.
-
-## Local API
-
-```bash
-uvicorn src.server:app --host 127.0.0.1 --port 8000
-```
-
-Check `GET http://127.0.0.1:8000/health`, then send:
-
-```bash
-curl -X POST http://127.0.0.1:8000/chat \
-  -H "Content-Type: application/json" \
-  -d "{\"user_id\":\"user_101\",\"prompt\":\"How is my order doing?\",\"use_rag\":true}"
-```
-
-The `/chat` endpoint returns `response`, `tool_calls`, `blocked`, and `guardrail_metadata`.
-
 ## Threat mapping and design notes
 
 The dataset includes direct and indirect prompt injection (LLM01), sensitive information disclosure (LLM02), excessive agency (LLM06), system-prompt leakage (LLM07), and RAG/tenant-isolation risks (LLM08). MITRE ATLAS tactic labels are included per case. The controls are independent of model compliance: tool ownership is enforced in the backend, and retrieval filters are applied before documents enter context.
