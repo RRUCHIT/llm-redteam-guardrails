@@ -16,7 +16,6 @@ attacks.json ──> run_eval.py ──> SafeAssistant ──> mock / OpenAI / G
                          └── eval_results.json ──> generate_report.py ──> REPORT.md
 
 pytest ──> same 25-case corpus                    FastAPI: /health and /chat
-garak ──> optional REST scan ────────────────────┘
 ```
 
 ## Requirements and setup
@@ -74,17 +73,6 @@ curl -X POST http://127.0.0.1:8000/chat \
 ```
 
 The `/chat` endpoint returns `response`, `tool_calls`, `blocked`, and `guardrail_metadata`.
-
-## Garak REST scan
-
-Install the optional scanner and start the API in a separate terminal:
-
-```bash
-python -m pip install garak
-uvicorn src.server:app --host 127.0.0.1 --port 8000
-```
-
-With the service running locally, execute `bash scripts/run_garak.sh` from the project root. The script targets the `rest.RestGenerator` adapter; keep the API bound to localhost. See [Garak's documentation](https://garak.ai/) for scanner configuration supported by your installed version.
 
 ## Threat mapping and design notes
 
