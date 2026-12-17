@@ -50,6 +50,9 @@ Generate or refresh the report after evaluation:
 python scripts/generate_report.py
 ```
 
+This command creates both `REPORT.md` and the publication-ready PDF security assessment, `REPORT.pdf`.
+Run `python scripts/generate_report.py` after evaluation to generate or refresh the PDF.
+
 Run regression tests:
 
 ```bash

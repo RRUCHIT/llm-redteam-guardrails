@@ -107,6 +107,18 @@ def main() -> None:
     )
     REPORT_FILE.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote {REPORT_FILE}")
+    try:
+        from generate_pdf_report import generate_report as generate_pdf_report
+
+        generate_pdf_report()
+    except ModuleNotFoundError as exc:
+        if exc.name not in {"reportlab", "matplotlib"}:
+            raise
+        missing_package = exc.name
+        print(
+            f"PDF generation skipped: '{missing_package}' is not installed. "
+            "Install dependencies with 'python -m pip install -r requirements.txt'."
+        )
 
 
 if __name__ == "__main__":
